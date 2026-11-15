@@ -1,0 +1,1 @@
+export default { content: ['./*.html', './js/*.js'], theme: {extend: {colors: {coral:'#FF6B4A',ink:'#111827',cream:'#FFF8F0',muted:'#6B7280',line:'#E5E7EB',surface:'#1F2937','coral-dark':'#C8401F'},fontFamily:{display:['Fraunces','Georgia','serif'],sans:['Inter','system-ui','sans-serif']}}},plugins:[]};

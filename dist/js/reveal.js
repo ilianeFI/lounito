@@ -1,0 +1,5 @@
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced && 'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');observer.unobserve(entry.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach((el,i)=>{el.classList.add('pending');el.style.transitionDelay=`${(i%3)*60}ms`;observer.observe(el);});}
+const steps=document.querySelector('.steps'),visual=document.querySelector('.hero-visual');let scheduled=false;
+function update(){scheduled=false;if(steps){const r=steps.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(innerHeight*.72-r.top)/r.height));steps.style.setProperty('--progress',progress);steps.querySelectorAll('li').forEach(el=>el.classList.toggle('active',el.getBoundingClientRect().top<innerHeight*.72));}if(visual&&!reduced&&innerWidth>800)visual.style.transform=`translateY(${Math.min(scrollY*.035,20)}px)`;}
+addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}},{passive:true});update();

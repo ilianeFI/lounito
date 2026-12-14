@@ -5,3 +5,5 @@ document.addEventListener('keydown',e=>{if(!nav.classList.contains('open'))retur
 nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
 matchMedia('(min-width:801px)').addEventListener('change',close);
 const onScroll=()=>header.classList.toggle('compact',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+header.classList.add('interactive');

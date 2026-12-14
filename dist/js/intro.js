@@ -1,3 +1,0 @@
-const intro=document.querySelector('#intro');
-if(intro){let seen=false;try{seen=sessionStorage.getItem('lounito-intro')==='1';sessionStorage.setItem('lounito-intro','1');}catch{/* Storage can be unavailable in private contexts. */}
-if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches){intro.hidden=false;document.body.classList.add('intro-active');const main=document.querySelector('main'),header=document.querySelector('header');main.inert=true;header.inert=true;const finish=()=>{intro.remove();document.body.classList.remove('intro-active');main.inert=false;header.inert=false;};setTimeout(finish,5500);}else intro.remove();}

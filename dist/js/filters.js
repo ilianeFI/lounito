@@ -1,2 +1,5 @@
 const buttons=document.querySelectorAll('[data-filter]'),cards=[...document.querySelectorAll('[data-category]')];
 buttons.forEach(button=>button.addEventListener('click',()=>{const before=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;cards.forEach(card=>{const show=button.dataset.filter==='all'||button.dataset.filter===card.dataset.category;const wasHidden=card.hidden;card.hidden=!show;if(show){count++;card.classList.remove('pending');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const after=card.getBoundingClientRect(),old=before.get(card);card.animate([{opacity:wasHidden?0:1,transform:wasHidden?'translateY(18px)':`translate(${old.left-after.left}px,${old.top-after.top}px)`},{opacity:1,transform:'translate(0,0)'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});}}});document.querySelector('#filter-status').textContent=`${count} projet${count>1?'s':''} affiché${count>1?'s':''}.`;}));
+
+const filters = document.querySelector('.filters');
+if (filters) filters.hidden = false;
